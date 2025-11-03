@@ -11,8 +11,6 @@
     };
     foundry.url = "github:shazow/foundry.nix/main";
     rust-overlay.url = "github:oxalica/rust-overlay";
-
-    natlint.url = "github:srdtrk/natlint";
   };
 
   outputs = inputs: inputs.flake-utils.lib.eachSystem
@@ -55,7 +53,6 @@
             protoc-gen-go
             protoc-gen-go-grpc
             quicktype
-            inputs.natlint.packages.${system}.default
           ]
           ++ lib.optionals pkgs.stdenv.isDarwin [
               apple-sdk_12
